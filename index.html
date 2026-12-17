@@ -7,11 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <link rel="icon" href="data:,">
-<title>WSL 发行版标记 · Windows 侧栏预览</title>
+<title>按 WSL 环境分组 · Windows 侧栏预览</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6f8;color:#20252e;font:15px/1.55 "Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-main{max-width:882px;margin:auto;padding:clamp(20px,3vh,40px) 28px 24px}
+main{max-width:882px;margin:auto;padding:20px 28px 24px}
 h1{font-size:clamp(25px,4vw,34px);line-height:1.28;letter-spacing:-.5px;margin:12px 0 8px}
 p{margin:0;color:#586271}
 .eyebrow{font-size:12px;font-weight:650;display:flex;align-items:center;gap:9px;color:#405577;letter-spacing:.07em}
@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible,input:focus-visible{outline:2px solid #549ced;outline-offset:2px}
 .tools,.samples,.choice,.labels,.header,.group,.row,.readout,.try{display:flex;align-items:center}
-.tools{justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 20px;border-block:1px solid #dce0e6;padding:13px 0;font-size:13px}
+.tools{justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 14px;border-block:1px solid #dce0e6;padding:9px 0;font-size:13px}
 .try{gap:6px;color:#5e6675}
 .try button,.choice{background:white;border:1px solid #dce0e6;border-radius:9px}
 .try button,.choice button{padding:6px 11px;font-weight:550}
@@ -31,33 +31,44 @@ button:focus-visible,input:focus-visible{outline:2px solid #549ced;outline-offse
 .choice button{border-radius:6px;color:#606977;padding:4px 10px}
 .choice button[aria-pressed=true]{background:#303847;color:#fff}
 .options{display:flex;gap:10px}
-.samples{align-items:start;justify-content:space-between;gap:30px}
-article{min-width:0;flex:1;display:grid;justify-items:center;gap:10px}
+.samples{align-items:stretch;justify-content:space-between;gap:30px}
+article{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
 .labels{gap:10px;justify-content:space-between;width:100%;max-width:380px}
 .labels h2{margin:0;font-size:16px}
 .labels span{font-size:13px;color:#626b79}
 .after .labels h2{color:#116459}
-.rail{min-width:0}.rail{--ink:#f0f1f5;--muted:#c4c7d0;--chip:#373f4e;--focus:#394357;--surface:#292b35;--well:#20222b;--hover:#30333d;--pin:#8bbdff;--mint:#96d7d4;--rose:#ebbad3;--amber:#ffd29d;
-background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface),#000 6%));color:var(--ink);border-radius:14px;border:1px solid #10141d14;box-shadow:0 10px 20px #1217290c,0 2px 5px #15213a0c;width:min(100%,380px);padding:10px 9px;min-height:530px;font-size:14px;container-type:inline-size}
+.rail{min-width:0;flex:1}.rail{--ink:#f0f1f5;--muted:#c4c7d0;--chip:#373f4e;--focus:#394357;--surface:#292b35;--well:#20222b;--hover:#30333d;--pin:#8bbdff;--mint:#96d7d4;--rose:#ebbad3;--amber:#ffd29d;
+background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface),#000 6%));color:var(--ink);border-radius:14px;border:1px solid #10141d14;box-shadow:0 10px 20px #1217290c,0 2px 5px #15213a0c;width:min(100%,380px);padding:10px 9px;min-height:576px;font-size:14px;container-type:inline-size}
 .light .rail{--ink:#1f283c;--muted:#525a71;--chip:#eee;--focus:#d8e4f2;--surface:#f0f2f6;--well:#fff;--hover:#e5e8f0;--pin:#1766bd;--mint:#126263;--rose:#77435e;--amber:#87491a;background:var(--surface);border-color:#ced3dc}
 .narrow .rail,.narrow .labels{max-width:204px}
-.header{border-radius:7px;background:var(--well);gap:8px;color:var(--muted);padding:7px 10px;margin:0 3px 14px}
+.header{border-radius:7px;background:var(--well);gap:8px;color:var(--muted);padding:7px 10px;margin:0 3px 10px}
 .header input{width:100%;border:none;background:none;min-width:0;padding:0;outline:0;color:var(--ink);font-size:14px}
 .header input::placeholder{color:var(--muted)}
 .header:focus-within{box-shadow:0 0 0 1.5px var(--pin)}
 kbd{white-space:nowrap;font:600 12px Consolas,monospace}
-.group{color:var(--muted);font-weight:600;height:37px;gap:7px;padding:0 13px;margin-top:8px}
+.group{font-weight:600}
 .group small{margin-left:auto;font:12px monospace;opacity:.85}
-.row{padding:0 13px 0 24px;gap:11px;width:100%;min-height:38px;position:relative;border-radius:7px;text-align:left;margin:1px 0}
+.group{width:100%;height:32px;font-size:13px;gap:6px;color:var(--ink);padding:0 10px 0 5px;border-radius:7px;margin:4px 0 0}
+.group:not(:disabled):hover{background:var(--hover)}
+.group:disabled{cursor:default}
+.group .chevron{height:13px;width:13px;stroke-width:2.5;color:var(--muted)}
+.group[aria-expanded=false] .chevron{transform:rotate(-90deg)}
+.folder{color:var(--muted);width:15px}
+.project .folder{color:#30b9b1}
+.group.pinned{padding-left:24px;color:var(--muted)}
+.environment{font-size:14px;margin:9px 0 0;gap:8px}
+.environment small{color:var(--muted);font:12px "Segoe UI",sans-serif}
+.environment i{background:#159d94;border-radius:50%;width:8px;height:8px;margin:0 1px}
+[data-env="24"] .environment i{background:#cf7098}
+.children{padding-left:16px}
+.group:not(.environment) small{color:var(--muted)}
+.row{padding:0 13px 0 24px;gap:11px;width:100%;min-height:36px;position:relative;border-radius:7px;text-align:left;margin:0}
 .row:hover{background:var(--hover)}
 .row[aria-pressed=true]{background:var(--focus);font-weight:600}
 .row .label{flex:1;min-width:0}
 .label b,.label small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
 .label small{font-size:12px;color:var(--muted);line-height:1.4}
 .row.detail{min-height:52px}
-.mark{font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:5px;background:#19a99c26;color:var(--mint);flex-shrink:0}
-.v24{background:#cc73962c;color:var(--rose)}
-.deb{background:#d17c4733;color:var(--amber)}
 .state{width:14px;display:grid;place-items:center;color:var(--pin);flex-shrink:0}
 .spin{width:13px;height:13px;border:2px solid #8bbdff45;border-top-color:var(--pin);border-radius:50%;animation:turn 1.8s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
@@ -67,14 +78,14 @@ kbd{white-space:nowrap;font:600 12px Consolas,monospace}
 .hint{display:none;position:absolute;z-index:2;background:var(--well);box-shadow:0 4px 15px #0003;bottom:calc(100% + 3px);left:4px;padding:7px 10px;font-size:12px;font-weight:400;border-radius:6px;pointer-events:none;max-width:100%;overflow-wrap:anywhere}
 .row:is(:hover,:focus-visible) .hint{display:block}
 .empty{text-align:center;color:var(--muted);padding:70px 0}
-.readout output{max-width:100%;overflow-wrap:anywhere}.readout{position:sticky;bottom:10px;z-index:4;box-shadow:0 3px 14px #2938560a;border:1px solid #dce0e6;border-radius:10px;background:#fff;gap:10px;margin-top:22px;padding:13px 16px;flex-wrap:wrap;font-size:14px}
+.readout output{max-width:100%;overflow-wrap:anywhere}.readout{position:relative;box-shadow:0 3px 14px #2938560a;border:1px solid #dce0e6;border-radius:10px;background:#fff;gap:10px;margin-top:22px;padding:13px 16px;flex-wrap:wrap;font-size:14px}
 .readout span{color:#596273}
 output{font-weight:600}
 #reset{margin-left:auto;color:#25538e;font-size:13px}
 #reset:hover{text-decoration:underline}
 footer{font-size:12px;color:#677180;margin:14px 0}
 .mobile{display:none}
-@container (max-width:240px){.row{padding:0 9px 0 13px;gap:7px}.group{padding:0 8px}.group small,kbd{display:none}.mark{padding:1px 4px}}
+@container (max-width:240px){.row{padding:0 9px 0 13px;gap:7px}.group{padding-right:8px}.group:not(.environment) small,kbd{display:none}.environment{gap:6px;font-size:13.5px}}
 @media(max-width:690px){
  main{max-width:440px;padding:22px 16px}.tools{margin:16px 0 12px}.try,.options{width:100%;justify-content:space-between}.try button{flex:1}.mobile{display:flex;margin:0 auto 10px;max-width:380px}
  .mobile button{flex:1}.samples{gap:0}main[data-view=after] .before,main[data-view=before] .after{display:none}
@@ -85,8 +96,8 @@ footer{font-size:12px;color:#677180;margin:14px 0}
 <body>
 <main data-view="after">
 <div class="eyebrow"><span class="logo"><svg viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h6"/></svg></span> WINDOWS　/　侧栏交互预览</div>
-<h1>同名的 Shell，哪个是 24.04？</h1>
-<p>点选两个 Shell，核对下方的当前环境。也可以搜索版本号，对比两边的结果。</p>
+<h1>按 WSL 环境查看项目和会话</h1>
+<p>两个 Ubuntu 都有 sample-app 和「本地」。点标题收起其中一组，或搜索 24.04 试试。</p>
 <div class="tools">
   <div class="try" aria-label="快捷筛选">快速筛选<button data-q="20.04">20.04</button><button data-q="24.04">24.04</button><button data-q="">全部</button></div>
   <div class="options">
@@ -104,6 +115,7 @@ const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const groups = ['已置顶','sample-app','本地'];
 const paths = {
+ chevron:'M5 9l7 7 7-7',
  terminal:'M5 3.5h14q3 0 3 3v11q0 3-3 3H5q-3 0-3-3v-11q0-3 3-3ZM7 9l3 3-3 3m6 0h4',
  task:'M8 7l-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',
  folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',
@@ -111,23 +123,23 @@ const paths = {
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6'
 };
 const icon = (key, cls='') => '<svg aria-hidden="true" class="'+cls+'" viewBox="0 0 24 24"><path d="'+paths[key]+'"/></svg>';
-const distros = {'20':'Ubuntu-20.04','24':'Ubuntu-24.04',deb:'Debian',win:'Windows · pwsh'};
+const distros = {'20':'Ubuntu-20.04','24':'Ubuntu-24.04'};
 const data = [
  [0,'检查项目依赖','20','task','run'],
+ [1,'构建并检查安装包','20','task'],
+ [1,'修复会话切换','20','task'],
+ [2,'Shell','20','terminal'],
  [1,'构建并检查安装包','24','task'],
  [1,'修复会话切换','24','task','run','正在运行回归测试'],
- [2,'Shell','20','terminal'],
  [2,'Shell','24','terminal'],
- [2,'整理测试用例并复现侧栏收起后重连的问题','20','task'],
- [2,'检查项目依赖','24','task','wait','等待确认 · 读取工作目录'],
- [2,'Shell','deb','terminal'],
- [2,'PowerShell 7','win','terminal']
+ [2,'整理测试用例并复现侧栏收起后重连的问题','24','task','wait']
 ].map(([group,title,env,kind,status,detail=''],id)=>({
  id,group,title,env,kind,status,detail,
- dir:env==='win'?'C:\\work':group===1?'/src/sample-app':'/home/demo',
- distro:env==='win'?'':distros[env]
+ dir:group===1?'/src/sample-app':'/home/demo',
+ distro:distros[env]
 }));
-const defaults = {q:'', width:'wide',theme:'dark',view:'after',selected:4};
+const folded=new Set();
+const defaults = {q:'', width:'wide',theme:'dark',view:'after',selected:6};
 const state = {...defaults};
 for(const [side,label] of [['before','修改前'],['after','修改后']]){
  const section=document.createElement('article');
@@ -148,13 +160,47 @@ function buildRow(s,after){
  const button=document.createElement('button');
  button.dataset.id=s.id;
  button.className='row'+(s.detail?' detail':'');
- const badge=after && s.distro?'<span class="mark '+(s.env==='24'?'v24':s.env==='deb'?'deb':'')+'">'+s.distro.replace('Ubuntu-','')+'</span>':'';
  const status=s.status?'<i class="'+(s.status==='run'?'spin':'wait')+'" aria-label="'+(s.status==='run'?'运行中':'等待确认')+'"></i>':'';
  const hint=(after&&s.distro?'WSL · '+s.distro+' · ':'')+s.dir;
- button.innerHTML=icon(s.kind)+'<span class="label"><b>'+s.title+'</b><small>'+s.detail+'</small></span>'+badge+
+ button.innerHTML=icon(s.kind)+'<span class="label"><b>'+s.title+'</b><small>'+s.detail+'</small></span>'+
  '<span class="state">'+status+'</span>'+(s.group===0?icon('pin','pin'):'')+'<span class="hint" aria-hidden="true">'+hint+'</span>';
  button.addEventListener('click',()=>select(s.id));
  return button;
+}
+function heading(parent,key,cls,label,locked){
+ const button=document.createElement('button');
+ button.dataset.section=key;
+ button.className='group '+cls;
+ const open=locked || !folded.has(key);
+ button.setAttribute('aria-expanded',open);
+ button.disabled=locked;
+ button.innerHTML=icon('chevron','chevron')+label;
+ button.addEventListener('click',()=>{
+   if(folded.has(key)) folded.delete(key); else folded.add(key);
+   render();
+   document.querySelector('[data-section="'+key+'"]').focus({preventScroll:true});
+ });
+ parent.append(button);
+ return open;
+}
+function folders(parent,key,sessions,after,query){
+ for(const group of [0,1,2]){
+   // The previous sidebar already separated project IDs but combined local tabs.
+   for(const env of (!after && group===1 ? Object.keys(distros) : [''])){
+     const rows=sessions.filter(s=>s.group===group && (!env||s.env===env));
+     if(!rows.length) continue;
+     if(group===0){
+       const title=document.createElement('div');
+       title.className='group pinned';
+       title.innerHTML=icon('pin')+groups[0];
+       parent.append(title);
+     } else {
+       const label=icon('folder','folder')+groups[group]+(group===1?'<small>main</small>':'');
+       if(!heading(parent,key+'-'+group+env,group===1?'project':'local',label,!!query)) continue;
+     }
+     for(const row of rows) parent.append(buildRow(row,after));
+   }
+ }
 }
 function render(){
  const main=$('main');
@@ -170,19 +216,25 @@ function render(){
    if(input.value!==state.q) input.value=state.q;
    const box=section.querySelector('.items');
    const matches=data.filter(s=>[s.title,s.dir,groups[s.group],s.group===1?'main':'',after?s.distro:''].join(' ').toLowerCase().includes(query));
-   section.querySelector('.labels span').textContent=query?matches.length+' 个匹配的会话':after?'标题旁显示发行版':'仅显示会话标题';
+   section.querySelector('.labels span').textContent=query?matches.length+' 个匹配的会话':after?'环境 → 项目 → 会话':'项目 → 会话';
    box.replaceChildren();
    if(!matches.length)box.innerHTML='<div class="empty">没有匹配的会话</div>';
-   let group=-1;
-   for(const s of matches){
-     if(group!==s.group){
-       group=s.group;
-       const title=document.createElement('div');
-       title.className='group';
-       title.innerHTML=icon(group?'folder':'pin')+groups[group]+(group===1?'<small>main</small>':'');
-       box.append(title);
-     }
-     box.append(buildRow(s,after));
+   if(!after){
+     folders(box,'before',matches,false,query);
+     continue;
+   }
+   for(const [key,name] of Object.entries(distros)){
+     const rows=matches.filter(s=>s.env===key);
+     if(!rows.length) continue;
+     const block=document.createElement('section');
+     block.dataset.env=key;
+     box.append(block);
+     const label='<i aria-hidden="true"></i>'+name+'<small>'+rows.length+'</small>';
+     if(!heading(block,key,'environment',label,!!query)) continue;
+     const children=document.createElement('div');
+     children.className='children';
+     block.append(children);
+     folders(children,key,rows,true,query);
    }
  }
  select(state.selected);
@@ -190,7 +242,7 @@ function render(){
 for(const button of all('button[data-q],button[data-width],button[data-theme],button[data-view]')){
  button.addEventListener('click',()=>{Object.assign(state,button.dataset);render()});
 }
-$('#reset').addEventListener('click',()=>{Object.assign(state,defaults);render()});
+$('#reset').addEventListener('click',()=>{folded.clear();Object.assign(state,defaults);render()});
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
    e.preventDefault();
